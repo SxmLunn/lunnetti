@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lunnetti — Basics minimal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">LUNNETTI</a>
+      <nav class="nav">
+        <button id="cart-btn" class="cart-btn" aria-label="Abrir carrito">
+          <span class="cart-count" id="cart-count">0</span>
+          🛒
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Basics minimal — Sudaderas y Camisas</h1>
+      <p>Diseño limpio, telas cómodas. Hecho para el día a día.</p>
+      <a class="cta" href="#catalog">Ver catálogo</a>
+    </section>
+
+    <section id="catalog" class="products-grid" aria-label="Catálogo de productos">
+      <!-- Products inserted by JS -->
+    </section>
+
+    <section class="about">
+      <h2>Sobre Lunnetti</h2>
+      <p>Lunnetti nace para ofrecer prendas básicas con estilo minimalista. Calidad en telas y cortes que duran.</p>
+    </section>
+  </main>
+
+  <!-- Cart modal -->
+  <div id="cart-modal" class="cart-modal" aria-hidden="true">
+    <div class="cart-panel" role="dialog" aria-label="Carrito de compras">
+      <button id="close-cart" class="close-cart" aria-label="Cerrar carrito">✕</button>
+      <h3>Tu carrito</h3>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-totals">
+          <span>Total:</span>
+          <strong id="cart-total">$0.00</strong>
+        </div>
+        <button id="checkout-btn" class="btn primary">Pagar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div id="checkout-modal" class="cart-modal" aria-hidden="true">
+    <div class="cart-panel">
+      <button id="close-checkout" class="close-cart" aria-label="Cerrar">✕</button>
+      <h3>Pago (simulado)</h3>
+      <form id="checkout-form" class="checkout-form">
+        <label>Nombre completo<input type="text" name="name" required></label>
+        <label>Correo<input type="email" name="email" required></label>
+        <label>Dirección<input type="text" name="address" required></label>
+        <div class="form-row">
+          <label>Ciudad<input type="text" name="city" required></label>
+          <label>CP<input type="text" name="zip" required></label>
+        </div>
+        <button type="submit" class="btn primary">Confirmar pedido</button>
+      </form>
+      <div id="checkout-success" class="checkout-success" hidden>
+        <h4>¡Pedido recibido!</h4>
+        <p>Gracias — esto es una simulación. Revisarás un resumen del pedido en tu correo (simulado).</p>
+        <button id="close-success" class="btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© Lunnetti — Hecho con ❤️ · Diseño minimal</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
